@@ -76,8 +76,7 @@ class VeiculoController {
             if (isNaN(valorFrete) || valorFrete <= 0 || isNaN (quantidadeKm) || quantidadeKm < 0) {
                 return res.status(422).json(VeiculoView.erro("Erro 422: vl_diaria_frete deve ser maior que zero e qt_quilometragem não pode ser de forma negativa.", 422));
             }
-            const linhasAfetadas = await VeiculoModel.substituirCompleto
-            ( id_veiculo, {
+            const linhasAfetadas = await VeiculoModel.substituirCompleto(id_veiculo, {
                 cd_placa: String(cd_placa).trim().toUpperCase(),
                 nm_modelo: String(nm_modelo).trim(),
                 ds_categoria: String(ds_categoria).trim(),
@@ -94,6 +93,26 @@ class VeiculoController {
             if (erro.code === "ER_DUP_ENTRY" || erro.errno === 1062) {
             return res.status(409).json(VeiculoView.erro("conflito (409): Este cd_placa já foi cadastrada na tabela tb_veiculos!", 409));
             }
+        }
+    }
+
+    static async atualizarKm(req, res) {
+        try { 
+            const id_veiculo = parseInt(req.paramns.id, 10);
+            const quantidadeKm = parseInt(req.body.qt_quilometragem, 10);
+            if (isNaN(quantidadeKm) || quantidadeKm < 0 ) {
+                return res.status(422).json(VeiculoView.erro("Erro 422: qt_quilometragem tem ser acima de zero!", 422));
+            }
+            const linhasAfetadas = await VeiculoModel.atualizarKm(id_veiculo, quantidadeKm);
+            if (linhasAfetadas === 0) {
+                return res.status(404).json(VeiculoView.erro("Caminhão não eencontrado no banco.", 404));
+            }
+            const Registro = await VeiculoModel.buscarPorId(id_veiculo);
+            return res.status(200).json(VeiculoView.sucesso("Quilometragem atualizada com sucesso.", Registro, 200));
+        } catch (erro) {
+             if (erro.code === "ER_DUP_ENTRY" || erro.errno === 1062) {
+            return res.status(500).json(VeiculoView.erro(`Falha interna no servidor: ${erro.message}`, 500));
+             }
         }
     }
 }

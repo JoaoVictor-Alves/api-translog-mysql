@@ -8,7 +8,7 @@ class VeiculoController {
         }
         return res.status(500).json(VeiculoView.erro(`Falha interna no servidor: ${erro.message}`, 500));
     }
-    static async listarVeiculo(req, res) {
+    static async listar(req, res) {
         try {
             const { ds_categoria } = req.query;
             const veiculos = await VeiculoModel.listartodos(ds_categoria);

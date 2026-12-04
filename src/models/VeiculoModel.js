@@ -38,5 +38,9 @@ class VeiculoModel {
         const [resultado] = await pool.execute("UPDATE tb_veiculos SET  qt_quilometragem = ? WHERE id_veiculo= ?", [qt_quilometragem, id_veiculo]);
         return resultado.affectedRows;
     }
+    static async deletarPorId(id_veiculo) {
+        const [resultado] = await pool.execute("DELETE FROM tb_veiculos WHERE id_veiculo = ?", [id_veiculo]);
+        return resultado.affectedRows;
+    }
 }
 module.exports = VeiculoModel;

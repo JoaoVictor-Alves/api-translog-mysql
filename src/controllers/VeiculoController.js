@@ -98,14 +98,14 @@ class VeiculoController {
 
     static async atualizarKm(req, res) {
         try { 
-            const id_veiculo = parseInt(req.paramns.id, 10);
+            const id_veiculo = parseInt(req.params.id, 10);
             const quantidadeKm = parseInt(req.body.qt_quilometragem, 10);
             if (isNaN(quantidadeKm) || quantidadeKm < 0 ) {
                 return res.status(422).json(VeiculoView.erro("Erro 422: qt_quilometragem tem ser acima de zero!", 422));
             }
             const linhasAfetadas = await VeiculoModel.atualizarKm(id_veiculo, quantidadeKm);
             if (linhasAfetadas === 0) {
-                return res.status(404).json(VeiculoView.erro("Caminhão não eencontrado no banco.", 404));
+                return res.status(404).json(VeiculoView.erro("Caminhão não encontrado no banco.", 404));
             }
             const Registro = await VeiculoModel.buscarPorId(id_veiculo);
             return res.status(200).json(VeiculoView.sucesso("Quilometragem atualizada com sucesso.", Registro, 200));
@@ -115,4 +115,22 @@ class VeiculoController {
              }
         }
     }
+
+    static async deletar(req, res) {
+        try {
+            const id_veiculo = parseInt(req.params.id, 10);
+            if (isNaN(id_veiculo) || id_veiculo <= 0) {
+                return res.status(400).json(VeiculoView.erro("Parâmetro id_veiculo inválido na URL.", 400));
+            }
+            const linhasAfetadas = await VeiculoModel.deletarPorId(id_veiculo);
+            if (linhasAfetadas === 0) {
+                return res.status(404).json(VeiculoView.erro(`Registro id_veiculo ${id_veiculo} não encontrado no banco.`, 404));
+            }
+            return res.status(204).json(VeiculoView.sucesso("Registro deletado com sucesso.", 204));
+        } catch (erro) {
+            return VeiculoController.tratarErro(res, erro);
+        }
+    }
 }
+
+module.exports = VeiculoController;

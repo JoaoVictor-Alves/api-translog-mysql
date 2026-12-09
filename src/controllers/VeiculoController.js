@@ -116,7 +116,7 @@ class VeiculoController {
         }
     }
 
-    static async deletar(req, res) {
+    static async deletarPorId(req, res) {
         try {
             const id_veiculo = parseInt(req.params.id, 10);
             if (isNaN(id_veiculo) || id_veiculo <= 0) {

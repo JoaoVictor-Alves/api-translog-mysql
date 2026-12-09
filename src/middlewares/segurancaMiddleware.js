@@ -6,7 +6,7 @@ const validarHeadersJson = (req, res, next) => {
         return res.status(406).json({status: "Erro 406", mensagem: "Não foi possível processar a solicitação."});
     }
 
-    const metodosComBody = ["POST"];
+    const metodosComBody = ["POST, PUT, PATCH"];
     if (metodosComBody.includes(req.method)) {
       const contentType = req.headers["content-type"] || "";
 
@@ -25,4 +25,4 @@ const verificarToken = (req, res, next) => {
     }
     next();
 };
-module.exports = { validarHeadersJson, verificarToken};
+module.exports = { validarHeadersJson, verificarToken };

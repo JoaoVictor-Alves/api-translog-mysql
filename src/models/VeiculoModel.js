@@ -36,9 +36,8 @@ class VeiculoModel {
         return resultado.affectedRows;
     }
 
-
-    static async atualizarKm(id_veiculo, nova_quilometragem) {
-        const [resultado] = await pool.execute("UPDATE tb_veiculos SET  qt_quilometragem = ? WHERE id_veiculo= ?", [nova_quilometragem, id_veiculo]);
+    static async atualizarQuilometragem(id_veiculo, quantidadeKm) {
+        const [resultado] = await pool.execute("UPDATE tb_veiculos SET  qt_quilometragem = ? WHERE id_veiculo= ?", [quantidadeKm, id_veiculo]);
         return resultado.affectedRows;
     }
     static async deletarPorId(id_veiculo) {

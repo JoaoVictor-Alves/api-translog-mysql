@@ -8,7 +8,7 @@ router.get("/veiculos/:id", VeiculoController.buscarPorId);
 router.post('/veiculos', VeiculoController.cadastrar);
 router.put('/veiculos/:id', VeiculoController.substituir);
 router.patch('/veiculos/:id/quilometragem', VeiculoController.atualizarKm);
-router.delete('/veiculos/:id', VeiculoController.deletar);
+router.delete('/veiculos/:id', VeiculoController.deletarPorId);
 module.exports = router;
 
 // ana liz

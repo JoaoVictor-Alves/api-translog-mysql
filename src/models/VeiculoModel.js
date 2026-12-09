@@ -1,11 +1,14 @@
 const mysql = require("mysql2/promise");
 
+
 const pool = mysql.createPool({
     host: process.env.DB_HOST, user: process.env.DB_USER, 
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    port: Number(process.env.DB_PORT)
+    port: Number(process.env.DB_PORT),
+    token: process.env.API_TOKEN
 });
+
 
 class VeiculoModel {
     static async listarTodos(ds_categoria) {
@@ -33,7 +36,8 @@ class VeiculoModel {
         return resultado.affectedRows;
     }
 
-    static async atualizarQuilometragem(id_veiculo, nova_quilometragem) {
+
+    static async atualizarKm(id_veiculo, nova_quilometragem) {
         const [resultado] = await pool.execute("UPDATE tb_veiculos SET  qt_quilometragem = ? WHERE id_veiculo= ?", [nova_quilometragem, id_veiculo]);
         return resultado.affectedRows;
     }
